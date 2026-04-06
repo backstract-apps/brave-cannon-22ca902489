@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brave-cannon-22ca902489-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-0ff6d1-coll-cf6ae815879a428fb4004ca3a602e8ef/ # e.g. /infallible-naveen-... brave-cannon-22ca902489/
+  scaleTargetRef:
+    name: brave-cannon-22ca902489-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brave-cannon-22ca902489-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: brave-cannon-22ca902489-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: brave-cannon-22ca902489
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
